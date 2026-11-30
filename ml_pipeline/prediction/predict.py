@@ -504,6 +504,14 @@ def _run_pipeline(
         ),
     }
 
+    # ── Demo mode label (models created by demo.py) ────────────────────────
+    result["demo_mode"] = bool(getattr(scaler, "demo_mode_", False))
+    if result["demo_mode"]:
+        result["ai_summary"] = (
+            f"SYNTHETIC DEMO DATA. The demo model chose '{classes[wi]}'. "
+            "This is not a medical result."
+        )
+
     _save_prediction_result(task, result)
     _save_heatmap_image(task, result["heatmap"])
 

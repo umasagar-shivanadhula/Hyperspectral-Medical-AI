@@ -8,6 +8,10 @@ __pycache__/
 venv/
 .env/
 
+# Demo files (created by demo.py)
+demo_samples/
+temp_uploads/
+
 # Logs
 logs/
 

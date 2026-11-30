@@ -13,7 +13,7 @@ const HSI_API = {
       const err = await resp.json().catch(() => ({ detail: 'Server error' }));
       throw new Error(err.detail || `HTTP ${resp.status}`);
     }
-    return resp.json();
+    return labelDemo(await resp.json());
   },
 
   // Local path — for large .b2nd files (27-43 GB) that can't be uploaded
@@ -41,7 +41,7 @@ const HSI_API = {
       const err = await resp.json().catch(() => ({ detail: 'Server error' }));
       throw new Error(err.detail || `HTTP ${resp.status}`);
     }
-    return resp.json();
+    return labelDemo(await resp.json());
   },
 
   async predictTumorLocal(localPath) {
@@ -70,9 +70,29 @@ const HSI_API = {
   }
 };
 
+// ── DEMO LABEL ──
+function labelDemo(data) {
+  if (data.demo_mode) showDemoBanner('Model trained on synthetic data.');
+  else document.getElementById('demo-banner')?.remove();
+  return data;
+}
+
+function showDemoBanner(detail) {
+  let el = document.getElementById('demo-banner');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'demo-banner';
+    el.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:10px 16px;' +
+      'background:#ffb020;color:#1a1200;font:600 14px sans-serif;text-align:center';
+    document.body.appendChild(el);
+  }
+  el.textContent = 'SYNTHETIC DEMO: ' + detail + ' Not a medical result.';
+}
+
 // ── SYNTHETIC DEMO DATA GENERATORS ──
 
 function generatePerfusionDemo() {
+  showDemoBanner('Random sample values. No model was run.');
   const classes = ['Normal Perfusion', 'Reduced Perfusion', 'Abnormal Perfusion'];
   const probs = softmaxRand(3);
   const winner = probs.indexOf(Math.max(...probs));
@@ -115,6 +135,7 @@ function generatePerfusionDemo() {
 }
 
 function generateTumorDemo() {
+  showDemoBanner('Random sample values. No model was run.');
   const classes = ['Non-Tumor Tissue', 'Glioblastoma Tumor'];
   const probs = softmaxRand(2);
   const winner = probs.indexOf(Math.max(...probs));
