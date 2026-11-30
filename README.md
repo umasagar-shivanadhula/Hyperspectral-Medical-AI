@@ -1,4 +1,4 @@
-# Unified HSI Medical Framework v2.0
+# Unified HSI Medical Framework 
 
 Spectral–Spatial AI Framework for Hyperspectral Medical Imaging  
 **Glioblastoma Tumor Detection** · **Tissue Perfusion Analysis**
