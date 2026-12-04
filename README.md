@@ -3,6 +3,68 @@
 Spectral–Spatial AI Framework for Hyperspectral Medical Imaging  
 **Glioblastoma Tumor Detection** · **Tissue Perfusion Analysis**
 
+<p align="center">
+  <img src="docs/screenshots/home-1-hero.png" alt="HSIMED home page" width="850">
+</p>
+
+**Contents:** [Framework Overview](#framework-overview) · [Application Screenshots](#application-screenshots) · [Project Structure](#updated-project-structure) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Configuration](#configuration-configconfigpy) · [ML Pipeline](#ml-pipeline-architecture)
+
+---
+
+## Framework Overview
+
+### High-level pipeline
+
+<p align="center">
+  <img src="docs/screenshots/architecture-simplified.png" alt="Simplified HSI framework pipeline" width="100%">
+</p>
+
+Input cube → preprocessing (normalisation, radiometric correction, top-16 bands) → 32×32 patch feature extraction (spectral + texture) → Random Forest and SVM → softmax fusion and majority voting.
+
+### Detailed system architecture
+
+Frontend, FastAPI backend, ML pipeline, training scripts and storage, end to end. Click the image to open it full size.
+
+<p align="center">
+  <a href="docs/screenshots/architecture-detailed.png">
+    <img src="docs/screenshots/architecture-detailed.png" alt="Detailed system architecture: frontend, backend, ML pipeline, training and storage" width="100%">
+  </a>
+</p>
+
+---
+
+## Application Screenshots
+
+The web UI (`frontend/`) served locally with Live Server, talking to the FastAPI backend.
+
+### Home
+
+| Landing page | Framework capabilities |
+|:---:|:---:|
+| <img src="docs/screenshots/home-1-hero.png" alt="Home page hero"> | <img src="docs/screenshots/home-2-architecture.png" alt="Core capabilities section"> |
+| Spectral–spatial AI framework overview, ML pipeline summary, task cards (3-class perfusion, 2-class tumor) | Hyperspectral imaging, spectral–spatial learning and fusion classifiers |
+
+### Glioblastoma Tumor Detection (HistologyHSI-GB)
+
+| 1. Upload | 2. Run detection |
+|:---:|:---:|
+| <img src="docs/screenshots/tumor-1-upload.png" alt="Tumor detection upload page"> | <img src="docs/screenshots/tumor-2-run.png" alt="Tumor detection run options"> |
+| Drag-and-drop for `.hdr+.raw`, `.npy`, `.npz`, `.h5` 16-band cubes | ENVI `.hdr` + `.raw` pairing, local server path for large files, synthetic-data demo |
+
+| 3. Results | 4. Model evaluation |
+|:---:|:---:|
+| <img src="docs/screenshots/tumor-3-results.png" alt="Tumor detection results"> | <img src="docs/screenshots/tumor-4-evaluation.png" alt="Tumor model evaluation"> |
+| AI summary, tumor probability map, spectral signature and fusion predictions | RF (spectral) and SVM (spatial) predictions, fusion probabilities, accuracy / F1 and confusion matrix |
+
+### Tissue Perfusion Analysis (SPECTRALPACA)
+
+| 1. Upload | 2. Results | 3. Model evaluation |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/perfusion-1-upload.png" alt="Perfusion upload page"> | <img src="docs/screenshots/perfusion-2-results.png" alt="Perfusion results"> | <img src="docs/screenshots/perfusion-3-evaluation.png" alt="Perfusion model evaluation"> |
+| `.b2nd`, `.b2nb`, `.npy`, `.npz`, `.h5`, `.hdr+.raw`; local path option for 27–43 GB files | Perfusion map, spectral signature (tissue vs healthy reference), Normal / Reduced / Abnormal fusion output | Per-model predictions, fusion probabilities, accuracy / F1 and confusion matrix |
+
+> The screenshots show the UI and the output layout. The metrics visible in them come from a particular training run and are not final benchmark results.
+
 ---
 
 ## Updated Project Structure
